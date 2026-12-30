@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%230B0A08%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2760%27 text-anchor=%27middle%27 fill=%27%23C6A15B%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<title>Information Security — Cipher Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand"><span class="mark">✦</span><b>Digital Shield</b> · Team 2</div>
+    <div class="side">Information Security — Practical</div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Information Security · The Practical</p>
+    <h1>Eight ciphers.<br><span class="outline">One</span> <span class="amber">lab.</span></h1>
+    <div class="ornament"><span>◆</span></div>
+    <p>Encrypt and decrypt with every algorithm in the course — classical, modern, symmetric and asymmetric — with the working shown step by step.</p>
+    <div class="hero-meta">
+      <span class="tag"><b>8</b> algorithms</span>
+      <span class="tag">Encrypt ⇄ Decrypt</span>
+      <span class="tag">Runs 100% in your browser — nothing is sent anywhere</span>
+    </div>
+  </section>
+
+
+  <section class="team" aria-label="Team members">
+    <p class="team-eyebrow"><span>◆</span> Presented by Digital Shield <span>◆</span></p>
+    <div class="team-grid">
+      <div class="member" style="--d:.05s"><span class="m-num">01</span><span class="m-name">Mohamed Ibrahim Mohamed</span></div>
+      <div class="member" style="--d:.18s"><span class="m-num">02</span><span class="m-name">Youssef Badawy El-Sadek</span></div>
+      <div class="member" style="--d:.31s"><span class="m-num">03</span><span class="m-name">Ahmed Gamal Mohamed</span></div>
+      <div class="member" style="--d:.44s"><span class="m-num">04</span><span class="m-name">Ahmed Ehab Eid</span></div>
+      <div class="member" style="--d:.57s"><span class="m-num">05</span><span class="m-name">Ahmed Fouad Abu Shosha</span></div>
+    </div>
+  </section>
+
+  <main class="lab">
+    <nav class="picker" aria-label="Choose an algorithm">
+      <p class="picker-label">Algorithm — اختر الخوارزمية</p>
+      <div class="picker-list" id="picker"></div>
+    </nav>
+
+    <section class="panel" aria-live="polite">
+      <div class="algo-head">
+        <div class="kicker" id="algoKicker"></div>
+        <h2 id="algoTitle"></h2>
+        <div class="formula" id="algoFormula" dir="ltr"></div>
+        <p id="algoDesc"></p>
+      </div>
+
+      <div class="mode" role="group" aria-label="Mode">
+        <button type="button" id="modeEnc" aria-pressed="true">Encrypt<small>تشفير</small></button>
+        <button type="button" id="modeDec" aria-pressed="false">Decrypt<small>فك التشفير</small></button>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="inputText" id="inputLabel">Plaintext — النص الأصلي</label>
+        <textarea id="inputText" dir="ltr" rows="3" autocomplete="off" spellcheck="false"></textarea>
+        <p class="hint" id="inputHint"></p>
+      </div>
+
+      <div id="keyArea"></div>
+
+      <div class="error" id="errorBox" role="alert"></div>
+
+      <div class="run-row">
+        <button type="button" class="btn primary" id="runBtn">Encrypt →</button>
+        <button type="button" class="btn" id="exampleBtn">Load example</button>
+      </div>
+
+      <div class="output-box">
+        <span class="field-label" id="outputLabel">Ciphertext — النص المشفّر</span>
+        <div class="output-text empty" id="outputText" dir="ltr">Your result will appear here.</div>
+        <div class="output-actions">
+          <button type="button" class="btn" id="copyBtn">Copy output</button>
+          <button type="button" class="btn" id="swapBtn">Use output as input ⇄</button>
+          <span class="copied" id="copiedNote" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <section class="steps" id="stepsSection">
+        <h3>How it works — الخطوات</h3>
+        <p class="sub">The exact working for your input, the way you would write it in the practical.</p>
+        <div id="stepsBody"></div>
+      </section>
+    </section>
+  </main>
+  <!-- ===== Compare Mode ===== -->
+  <section class="feature" id="compare">
+    <h2>Compare <em>All 8</em></h2>
+    <p class="lede">One message, every algorithm in the course, side by side — type, key, output and honest security
+      level. <span dir="rtl" lang="ar">رسالة واحدة تتشفر بالـ8 طرق في نفس الوقت.</span></p>
+    <div class="cmp-form">
+      <div class="field">
+        <label class="field-label" for="cmpInput">Plaintext — الرسالة</label>
+        <textarea id="cmpInput" dir="ltr" rows="2" spellcheck="false">MEET ME AT NINE</textarea>
+      </div>
+      <div class="cmp-keys" id="compareKeys"></div>
+      <button type="button" class="btn primary cmp-run" id="cmpRun">Encrypt with all 8 →</button>
+    </div>
+    <div class="compare-grid" id="compareGrid"></div>
+  </section>
+
+  <!-- ===== Image & File Vault ===== -->
+  <section class="feature" id="vault">
+    <h2>Image &amp; File <em>Vault</em></h2>
+    <p class="lede">Yes — you can encrypt a photo. Upload any image or file, lock it with a password using real
+      <b>AES-256-GCM</b>, and download a <span class="mono">.cipherlab</span> file. Upload that file
+      with the same password to get the original back.
+      <span dir="rtl" lang="ar">ارفع صورة أو أي ملف، شفّره بكلمة سر، ونزّل النسخة المشفرة — وفكها بنفس كلمة السر.</span>
+      Files are processed entirely in your browser and never leave this device.</p>
+    <div class="vault-card">
+      <label class="drop" id="vaultDrop">
+        <input type="file" id="vaultFile">
+        <span class="drop-title">Drop an image or file here</span>
+        <span class="drop-sub">…or choose one from your device. To decrypt, choose a <b>.cipherlab</b> file.</span>
+        <span class="btn drop-btn">Choose file</span>
+        <span class="vault-file" id="vaultFileName">No file chosen yet.</span>
+      </label>
+      <div class="vault-preview" id="vaultPreview"><img alt="Preview of your image"></div>
+      <div class="field" style="margin-top:24px">
+        <label class="field-label" for="vaultPass">Password — كلمة السر</label>
+        <div class="pass-row">
+          <input type="password" id="vaultPass" dir="ltr" autocomplete="off" placeholder="A strong password you will remember">
+          <button type="button" class="btn" id="vaultShow">Show</button>
+        </div>
+      </div>
+      <p class="vault-note">The password becomes the AES-256 key via PBKDF2 (210,000 iterations). There is no recovery —
+        forget it and the file stays locked forever, which is exactly the point.</p>
+      <div class="vault-actions">
+        <button type="button" class="btn primary" id="encBtn">Encrypt &amp; download .cipherlab</button>
+        <button type="button" class="btn" id="decBtn">Decrypt &amp; download original</button>
+      </div>
+      <div class="error" id="vaultError" role="alert"></div>
+    </div>
+  </section>
+
+  <!-- ===== Presentation Mode overlay ===== -->
+  <div class="pres" id="pres" role="dialog" aria-modal="true" aria-label="Presentation mode">
+    <div class="pres-top">
+      <span class="brandline"><b>Digital Shield</b> · Team 2</span>
+      <span>Cipher Lab — Presentation</span>
+      <button type="button" class="pres-close" id="presClose" aria-label="Close presentation">✕</button>
+    </div>
+    <div class="pres-stage" id="presStage"></div>
+    <div class="pres-bottom">
+      <button type="button" class="pres-nav" id="presPrev">← Prev</button>
+      <div class="pres-dots" id="presDots"></div>
+      <span class="pres-count" id="presCount"></span>
+      <button type="button" class="pres-nav" id="presNext">Next →</button>
+    </div>
+  </div>
+
+  <footer>
+    <span class="mono">DIGITAL SHIELD · TEAM 2 · VIGENÈRE CIPHER</span>
+    <span>Information Security practical project — all computation happens locally in this page.</span>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
